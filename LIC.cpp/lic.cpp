@@ -6,8 +6,8 @@ public:
             return 0;
         }
         
-        if(p !=-1 && dp[i][p+1] !=-1){
-            return dp[i][p+1];
+        if(p !=-1 && dp[i][p] !=-1){
+            return dp[i][p];
         }
         // take value 
         int take = 0;
@@ -17,8 +17,11 @@ public:
 
         // not take 
         int skip= LIS(i+1 , p , n ,nums , dp);
+        if(p !-=1){
+          dp[i][p]= max(take , skip)
+        }
 
-        return dp[i][p+1]= max(take , skip);
+        return max(take , skip);
     }
     int lengthOfLIS(vector<int>& nums) {
 
